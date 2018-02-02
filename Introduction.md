@@ -1,6 +1,10 @@
+
 # jinstr
 
 Python/Javascript/HTML-based instrumentation/automation environment for local/remote system control and monitoring
+
+### Features: ###
+* Completely Offline
 
 ## Directories: ##
 
@@ -13,7 +17,30 @@ Python/Javascript/HTML-based instrumentation/automation environment for local/re
 
 ## Front-End Modules ##
 
+All modules are based off the Item class, which creates a container. When you create a module, you return the Item class.
 Below are the front-end modules and their descriptions.
+
+### `Item` (super-class) ###
+
+```
+var item = Item(name);
+```
+All sub-class modules should and will return this "item" var.
+
+##### Attributes (not a full list) #####
+* `unique` Unique ID (used for UI)
+* `type` Type of module
+* `container` Actual DIV of the object
+
+
+##### Useful Functions #####
+* `setType(type)` sets the `type` variable in Item
+* `setSize(width,height)` in pixels and adds `30px` to the top for the header
+* `itemDidMove` Function that can be overridden when Item has finished dragging
+* `step` Function that can be overridden
+* `update` Function that can be overridden 
+* `log(type,data,extra="")` Logs specific values: `type` is of LOG enum values.
+* `logCall(funcname,message="")` Logs function calls
 
 ### `Time_Series` (needs updating) ###
 
@@ -177,6 +204,20 @@ Things it needs:
     
     * X-Y Sensitivity (must have some sort of event it triggers)...need to think about how to generalize triggering of async events in general
     * Center-Return/Not-Center-Return Option
+
+## Helpers ##
+
+### Logger: ###
+Does logging for you! Auto initialized in item.js
+##### Functions: #####
+* `initialize()` Resets logger
+* `log(item,type,message,extra)` type is of LOG enum and item is of Item class
+* `download(name,csv)` name is file name and `csv` is a boolean (false returns a JSON)
+
+### LOG Enum ###
+* `const LOG` 
+	* Values `LOG.SYSTEM` `LOG.WARNING` `LOG.ACTION` `LOG.DATA`
+	*  To Stringify `LOG.getName(type)`
 
 ## Module State
 
