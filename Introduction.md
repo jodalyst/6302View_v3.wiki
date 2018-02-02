@@ -4,6 +4,8 @@ Python/Javascript/HTML-based instrumentation/automation environment for local/re
 
 ### Features: ###
 * Completely Offline
+* Beautiful
+* Drag and drop customizability.
 
 ## Directories: ##
 
