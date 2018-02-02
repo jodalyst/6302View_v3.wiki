@@ -1,6 +1,5 @@
 
 # jinstr
-
 Python/Javascript/HTML-based instrumentation/automation environment for local/remote system control and monitoring
 
 ### Features: ###
@@ -21,7 +20,6 @@ All modules are based off the Item class, which creates a container. When you cr
 Below are the front-end modules and their descriptions.
 
 ### `Item` (super-class) ###
-
 ```
 var item = Item(name);
 ```
@@ -76,6 +74,7 @@ var item = Div_Render(title,width=300,height=300){
 ##### Functions #####
 * `update(data)` Update the HTML element with raw HTML. JS scripts should work as well.
 
+
 ### `Numerical_Display` ###
 Literally Displays a number
 
@@ -106,72 +105,57 @@ var item = PushButton(title,label,color=null,bg_color=null);
 Will call `action()` when pressed
 
 
-### `Toggle`
-
-10/15/2017 Update: No longer uses jquery (pure vanilla JS)
-
+### `Toggle` ###
+On/Off
 ```
-function Toggle(div_id,title,names,unique,socket=null)
+var item = Toggle(title,names=["OFF","ON"]);
 ```
-
-* `div_id`: The DOM where you want the thing to live
 * `title`: The title of the toggle you'd like to see
 * `names`: A two-long array specifying the "0" and "1" terms for the switch, respectively
-* `unique`: The unique (for the page) identifying alphanumeric term used by the element
-* `socket`: A Websocket object (`socket.io.js`)
 
+##### Functions #####
+* `update(value)`: Updates button to `True` or `False`
+* `get()`: Returns `True` or `False` if the button is on
 
-
-
-### `Slider`
-
+### `Slider` ###
+It slides...
 ```
-function Slider(div_id,name,min,max,resolution,unique,socket){
+var item = Slider(label, rrange, resolution, toggle);
 ```
 
 To manually build a slider, you need to specify everything except a socket, which is optional:
 
-* `div_id` : The html DOM id of where you want to build the plot (valid string)
-* `name`: The name for the slider, can be the same as div_id
-* `min` : The minimum value of the slider
-* `max` : The maximum value of the slider
+* `label`: The name for the slider, can be the same as div_id
+* `rrange` : Range of slider `[min,max]`
 * `resolution` : The resolution that the slider value will change as it is automated or controlled
-* `unique`: A unique (for the page) identifier for the jinstrument object that is to be generated (can be numbers or letters, but ideally no special characters)
-* `socket`: a socket for connection, updating. Defaults to null.
+* `toggle`: True/False to show the ability to alternate between min and max values.
 
-An example set of supporting code would be:
+##### Functions #####
+* `update(value)`: Updates slider to value
+* `get()` Returns `value`
 
-```
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.3/jquery.min.js"></script>
-<script src="./js/slider.js" ></script>
-<link rel="stylesheet" href="./css/gui.css">
-```
-
-with a body of:
-```
-<body>
-  <div id="magic"></div>
-</body>
-```
-
-And then the following script in the document:
-(Note that socket is not specified, which is fine)
-
-```
-var slider = new Slider("magic","Magic Johnson",0,100,1,123456);
-```
-You will probably notice `slider_generate()` and `build_sliders()` in the code. These are functions that are only called if you have a page building off of a specified config.json. 
-
-### `Joystick`
+### `Joystick` ###
 The title is sufficient enough.
-
 ```
 var item = Joystick(title,color = "red");
 ```
 
 ##### Functions #####
-* `update(data)` Update the HTML element with raw HTML. JS scripts should work as well.
 * `get()` Returns `[angle_rads,magnitude]`
+
+
+### `VideoFrame` ###
+On/Off
+```
+var item = VideoFrame(title,size,feedurl);
+```
+* `title`: The title of the toggle you'd like to see
+* `size`:  In the format of `[width,height]`
+* `feedurl`: url. Remember your https! JK.
+
+##### Functions #####
+* `update(url)`: Updates the frame
+
 
 ## Helpers ##
 
@@ -206,3 +190,10 @@ A copy of `socket.io.js` from <a href="https://github.com/socketio/socket.io-cli
 * Also we're using <a href="https://packery.metafizzy.co/" target="_blank">Packery</a> 
 * <a href="https://draggabilly.desandro.com/" target="_blank">Draggability</a> as well
 * https://refreshless.com/wnumb/
+* Bootstrap
+* NippleJS (for the joystick)
+* D3 for the graphs
+
+
+
+Maintainer: Kevin Fang (TheReddKing)
