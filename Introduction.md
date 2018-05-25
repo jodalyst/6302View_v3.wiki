@@ -181,12 +181,11 @@ Does logging for you! Auto initialized in item.js
 Currently I'm working on allowing the saving of system state so that you can easily reload a page and all the slider settings as needed.  AS a result, all front-end modules in the page will be able to return their system state such as zoom levels, current slider values, etc...
 
 
-
-##Important!!
+## Important!!
 
 A copy of `socket.io.js` from <a href="https://github.com/socketio/socket.io-client" target="_blank">here</a> is being used for local development.
 
-##Other libraries:
+## Other libraries:
 
 * Currently we're using <a href="https://refreshless.com/nouislider/download/" target="_blank">the no ui slider</a>
 * Also we're using <a href="https://packery.metafizzy.co/" target="_blank">Packery</a> 
